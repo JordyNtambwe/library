@@ -20,19 +20,23 @@ function addBookToLibrary(title, author, pages, read, id) {
     myLibrary.push(storeBooks);
       return storeBooks;
 };
+
+const newBookBtn = document.getElementById('new-book-btn');
+const container = document.getElementById('container');
+const bookDialog = document.getElementById('book-dialog');
+const bookForm = document.getElementById('book-form');
+const cancelBtn = document.getElementById('cancel');
 // display each book on the page
   function displayBooks() {
-    const container = document.getElementById('container');
-    if (!container) return;
-
+    if(!container) return;
     container.replaceChildren();
-// create a function that loops through the array
+
     for (const book of myLibrary) {
       console.log(book.id, book.info());
 
-    const cards = document.createElement('div');
-    cards.classList.add('card');
-    cards.dataset.id = book.id;
+    const card = document.createElement('div');
+    card.classList.add('card');
+    card.dataset.id = book.id;
 
     const title = document.createElement('div');
     title.classList.add('title');
@@ -44,7 +48,7 @@ function addBookToLibrary(title, author, pages, read, id) {
 
     const pages = document.createElement('div');
     pages.classList.add('pages');
-    pages.textContent = `How many pages did you read?: ${book.pages}`;
+    pages.textContent = `Pages Read: ${book.pages}`;
 
     const readLabel = document.createElement('label');
     readLabel.classList.add('read');
@@ -56,13 +60,38 @@ function addBookToLibrary(title, author, pages, read, id) {
       book.read = readInput.checked;
     });
 
-    readLabel.append('Read: ', readInput);
+    readLabel.append('Read?: ', readInput);
 
     const bookId = document.createElement('div');
     bookId.classList.add('book-id');
     bookId.textContent = `Book Id: ${book.id}`;
 
-    cards.append(title, author, pages, readLabel, bookId);
-    container.append(cards);
+
+    card.append(title, author, pages, readLabel, bookId);
+    container.append(card);
   };
 };
+//  dialog pops up when 'add new book' button is clicked
+newBookBtn.addEventListener('click', () => {
+  bookDialog.showModal();
+});
+// dialog closes and the form resets for the next entry
+cancelBtn.addEventListener('click', () => {
+  bookForm.reset();
+  bookDialog.close();
+});
+
+bookForm.addEventListener('submit', (event) => {
+  event.preventDefault(); // prevents page from refreshing
+
+  const title = document.getElementById('title').value;
+  const author = document.getElementById('author').value;
+  const pages = document.getElementById('pages').value;
+  const read = document.getElementById('read').checked;
+
+  addBookToLibrary(title, author, pages, read);
+
+  bookForm.reset();
+  bookDialog.close(); 
+  displayBooks();
+});
