@@ -66,8 +66,18 @@ const cancelBtn = document.getElementById('cancel');
     bookId.classList.add('book-id');
     bookId.textContent = `Book Id: ${book.id}`;
 
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.addEventListener('click', () => {
+      myLibrary.forEach((b, index) => {
+        if (b.id === book.id) {
+          myLibrary.splice(index, 1);
+        }
+      });
+      displayBooks();
+    });    
 
-    card.append(title, author, pages, readLabel, bookId);
+    card.append(title, author, pages, readLabel, bookId), removeBtn;
     container.append(card);
   };
 };
